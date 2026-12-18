@@ -32,8 +32,35 @@ def shuffle_xy(X, y, seed=42):
     # 6. Возвращаем результат
     return X_shuffled, y_shuffled
 
-# Step 2 - split_train_val_test (not yet solved)
-# TODO: implement
+# Step 2 - split_train_val_test
+def split_train_val_test(X, y, train_frac=0.6, val_frac=0.2):
+
+    # 1. Определяем общее количество объектов
+    n = X.shape[0]
+
+    # 2. Вычисляем размер обучающей выборки
+    n_train = int(n * train_frac)
+
+    # 3. Вычисляем размер валидационной выборки
+    n_val = int(n * val_frac)
+
+    # 4. Определяем индекс окончания валидационной выборки
+    val_end = n_train + n_val
+
+    # 5. Формируем обучающую выборку
+    X_train = X[:n_train]
+    y_train = y[:n_train]
+
+    # 6. Формируем валидационную выборку
+    X_val = X[n_train:val_end]
+    y_val = y[n_train:val_end]
+
+    # 7. Формируем тестовую выборку
+    X_test = X[val_end:]
+    y_test = y[val_end:]
+
+    # 8. Возвращаем результаты
+    return X_train, y_train, X_val, y_val, X_test, y_test
 
 # Step 3 - compute_feature_stats (not yet solved)
 # TODO: implement
