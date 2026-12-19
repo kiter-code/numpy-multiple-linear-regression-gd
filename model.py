@@ -223,8 +223,25 @@ def initialize_weights(n_features, seed=None):
     # 3. Возвращаем массив весов
     return weights
 
-# Step 12 - gd_step (not yet solved)
-# TODO: implement
+# Step 12 - gd_step
+import numpy as np
+
+
+def gd_step(X, y, weights, lr):
+
+    # 1. Получаем предсказания модели
+    # Используем predict_linear()
+    y_pred = predict_linear(X, weights)
+
+    # 2. Вычисляем градиент MSE
+    # Используем mse_gradient()
+    gradient = mse_gradient(X, y, y_pred)
+
+    # 3. Обновляем веса по формуле
+    new_weights = weights - (lr * gradient)
+
+    # 4. Возвращаем обновлённые веса
+    return new_weights
 
 # Step 13 - epoch_train_val_losses (not yet solved)
 # TODO: implement
