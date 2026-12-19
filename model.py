@@ -394,8 +394,24 @@ def train_batch_gd(
     # 6. Возвращаем лучшие веса и историю ошибок
     return state["best_weights"], state["train_losses"], state["val_losses"]
 
-# Step 18 - mean_absolute_error (not yet solved)
-# TODO: implement
+# Step 18 - mean_absolute_error
+import numpy as np
+
+
+def mean_absolute_error(y_true, y_pred):
+
+    # 1. Вычисляем разницу между истинными
+    # и предсказанными значениями
+    residuals = y_true - y_pred
+
+    # 2. Берём абсолютное значение каждой ошибки
+    absolute_errors = abs(residuals)
+
+    # 3. Вычисляем среднее абсолютных ошибок
+    mae = np.mean(absolute_errors)
+
+    # 4. Возвращаем результат
+    return float(mae)
 
 # Step 19 - root_mean_squared_error (not yet solved)
 # TODO: implement
