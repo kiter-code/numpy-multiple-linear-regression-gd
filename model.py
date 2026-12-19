@@ -62,8 +62,24 @@ def split_train_val_test(X, y, train_frac=0.6, val_frac=0.2):
     # 8. Возвращаем результаты
     return X_train, y_train, X_val, y_val, X_test, y_test
 
-# Step 3 - compute_feature_stats (not yet solved)
-# TODO: implement
+# Step 3 - compute_feature_stats
+import numpy as np
+
+
+def compute_feature_stats(X):
+
+    # 1. Вычисляем среднее каждого признака
+    mean = np.mean(X, axis=0)
+
+    # 2. Вычисляем стандартное отклонение каждого признака
+    std = np.std(X, axis=0)
+
+    # 3. Находим элементы std, равные нулю,
+    # и заменяем их на единицу
+    std[std == 0] = 1
+
+    # 4. Возвращаем два массива
+    return mean, std
 
 # Step 4 - standardize_features (not yet solved)
 # TODO: implement
