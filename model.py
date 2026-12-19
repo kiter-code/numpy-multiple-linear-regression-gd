@@ -413,8 +413,27 @@ def mean_absolute_error(y_true, y_pred):
     # 4. Возвращаем результат
     return float(mae)
 
-# Step 19 - root_mean_squared_error (not yet solved)
-# TODO: implement
+# Step 19 - root_mean_squared_error
+import numpy as np
+
+
+def root_mean_squared_error(y_true, y_pred):
+
+    # 1. Вычисляем ошибки предсказаний
+    residuals = y_true - y_pred
+
+
+    # 2. Возводим ошибки в квадрат
+    squared_errors = residuals ** 2
+
+    # 3. Вычисляем среднее квадратов ошибок
+    mse = np.mean(squared_errors)
+
+    # 4. Извлекаем квадратный корень
+    rmse = np.sqrt(mse)
+
+    # 5. Возвращаем результат
+    return float(rmse)
 
 # Step 20 - r_squared (not yet solved)
 # TODO: implement
