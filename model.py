@@ -506,8 +506,26 @@ def learning_curve_data(train_losses, val_losses):
     # 5. Возвращаем три списка
     return epochs, train, val
 
-# Step 23 - weights_l2_distance (not yet solved)
-# TODO: implement
+# Step 23 - weights_l2_distance
+import numpy as np
+
+
+def weights_l2_distance(w_gd, w_closed):
+
+    # 1. Вычисляем разницу между весами
+    diff = w_gd - w_closed
+
+    # 2. Возводим разницу в квадрат
+    squared_diff = diff ** 2
+
+    # 3. Вычисляем сумму квадратов
+    sum_squared = np.sum(squared_diff)
+
+    # 4. Извлекаем квадратный корень
+    distance = np.sqrt(sum_squared)
+
+    # 5. Возвращаем результат
+    return float(distance)
 
 # Step 24 - create_lr_model (not yet solved)
 # TODO: implement
