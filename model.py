@@ -159,8 +159,29 @@ def mse_loss(y_true, y_pred):
     # 4. Возвращаем результат в виде float
     return float(mse)
 
-# Step 9 - mse_gradient (not yet solved)
-# TODO: implement
+# Step 9 - mse_gradient
+import numpy as np
+
+
+def mse_gradient(X, y_true, y_pred):
+
+    # 1. Определяем количество объектов
+    n = X.shape[0]
+
+    # 2. Вычисляем ошибки предсказаний
+    residuals = y_pred - y_true
+
+    # 3. Транспонируем матрицу признаков
+    X_transposed = X.T
+
+    # 4. Выполняем матричное умножение
+    product = X_transposed @ residuals
+
+    # 5. Умножаем результат на коэффициент 2/n
+    gradient = product * (2/n)
+
+    # 6. Возвращаем вектор градиентов
+    return gradient
 
 # Step 10 - normal_equation (not yet solved)
 # TODO: implement
