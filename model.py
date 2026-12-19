@@ -204,8 +204,24 @@ def normal_equation(X, y):
     # 5. Возвращаем оптимальные веса
     return weights
 
-# Step 11 - initialize_weights (not yet solved)
-# TODO: implement
+# Step 11 - initialize_weights
+import numpy as np
+
+
+def initialize_weights(n_features, seed=None):
+
+    # 1. Проверяем, передал ли пользователь seed
+    if seed is not None:
+        np.random.seed(seed)
+
+    # 2. Генерируем случайные веса
+    # Среднее = 0
+    # Стандартное отклонение = 0.01
+    # Количество весов = n_features
+    weights = np.random.normal(loc=0, scale=0.01, size=n_features)
+
+    # 3. Возвращаем массив весов
+    return weights
 
 # Step 12 - gd_step (not yet solved)
 # TODO: implement
