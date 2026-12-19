@@ -488,8 +488,23 @@ def evaluate_regression(y_true, y_pred):
     # 5. Возвращаем словарь
     return metrics
 
-# Step 22 - learning_curve_data (not yet solved)
-# TODO: implement
+# Step 22 - learning_curve_data
+def learning_curve_data(train_losses, val_losses):
+
+    # 1. Определяем количество пройденных эпох
+    n = len(train_losses)
+
+    # 2. Создаём список номеров эпох
+    epochs = list(range(1, n + 1))
+
+    # 3. Преобразуем ошибки обучения в список
+    train = [float(x) for x in train_losses]
+
+    # 4. Преобразуем ошибки валидации в список
+    val = [float(x) for x in val_losses]
+
+    # 5. Возвращаем три списка
+    return epochs, train, val
 
 # Step 23 - weights_l2_distance (not yet solved)
 # TODO: implement
