@@ -96,8 +96,23 @@ def standardize_features(X, mean, std):
     # 3. Возвращаем результат
     return X_scaled
 
-# Step 5 - add_bias_column (not yet solved)
-# TODO: implement
+# Step 5 - add_bias_column
+import numpy as np
+
+
+def add_bias_column(X):
+
+    # 1. Определяем количество строк
+    n = X.shape[0]
+
+    # 2. Создаём столбец единиц размерности (n, 1)
+    ones = np.ones((n, 1))
+
+    # 3. Объединяем столбец единиц и исходную матрицу
+    X_new = np.concatenate((ones, X), axis=1)
+
+    # 4. Возвращаем результат
+    return X_new
 
 # Step 6 - prepare_design_matrix (not yet solved)
 # TODO: implement
