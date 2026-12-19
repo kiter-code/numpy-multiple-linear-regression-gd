@@ -261,8 +261,38 @@ def epoch_train_val_losses(X_train, y_train, X_val, y_val, weights):
     # 5. Возвращаем обе ошибки
     return train_loss, val_loss
 
-# Step 14 - update_early_stop_state (not yet solved)
-# TODO: implement
+# Step 14 - update_early_stop_state
+def update_early_stop_state(
+    val_loss, best_val_loss, wait,
+    weights, best_weights, patience
+):
+
+    # 1. Проверяем, улучшилась ли модель
+    if val_loss < best_val_loss:
+
+        # Обновляем лучшую ошибку
+        best_val_loss = val_loss
+
+        # Сохраняем копию лучших весов
+        best_weights = weights.copy()
+
+        # Сбрасываем счётчик ожидания
+        wait = 0
+
+        # Продолжаем обучение
+        stop = False
+
+    # 2. Если модель не улучшилась
+    else:
+
+        # Увеличиваем счётчик ожидания
+        wait += 1
+
+        # Проверяем необходимость остановки
+        stop = wait >= patience
+
+    # 3. Возвращаем обновлённое состояние
+    return best_val_loss, wait, best_weights, stop
 
 # Step 15 - init_training_state (not yet solved)
 # TODO: implement
