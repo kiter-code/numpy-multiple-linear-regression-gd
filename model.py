@@ -128,8 +128,17 @@ def prepare_design_matrix(X, mean, std):
     # 3. Возвращаем готовую матрицу
     return X_design
 
-# Step 7 - predict_linear (not yet solved)
-# TODO: implement
+# Step 7 - predict_linear
+import numpy as np
+
+
+def predict_linear(X, weights):
+
+    # 1. Выполняем матричное умножение
+    # матрицы признаков на вектор весов
+    y_pred = X @ weights
+    # 2. Возвращаем предсказания
+    return y_pred
 
 # Step 8 - mse_loss (not yet solved)
 # TODO: implement
