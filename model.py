@@ -140,8 +140,24 @@ def predict_linear(X, weights):
     # 2. Возвращаем предсказания
     return y_pred
 
-# Step 8 - mse_loss (not yet solved)
-# TODO: implement
+# Step 8 - mse_loss
+import numpy as np
+
+
+def mse_loss(y_true, y_pred):
+
+    # 1. Вычисляем разницу между истинными
+    # и предсказанными значениями
+    residuals = y_true - y_pred
+
+    # 2. Возводим каждую ошибку в квадрат
+    squared_errors = residuals ** 2
+
+    # 3. Вычисляем среднее квадратов ошибок
+    mse = np.mean(squared_errors)
+
+    # 4. Возвращаем результат в виде float
+    return float(mse)
 
 # Step 9 - mse_gradient (not yet solved)
 # TODO: implement
