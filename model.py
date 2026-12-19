@@ -364,8 +364,35 @@ def run_one_epoch(
     # 6. Возвращаем обновлённое состояние
     return state
 
-# Step 17 - train_batch_gd (not yet solved)
-# TODO: implement
+# Step 17 - train_batch_gd
+def train_batch_gd(
+    X_train, y_train, X_val, y_val,
+    lr, epochs, patience, seed=None
+):
+
+    # 1. Определяем количество весов
+    n_features = X_train.shape[1]
+
+    # 2. Инициализируем состояние обучения
+    state = init_training_state(
+        n_features,
+        seed=seed
+    )
+
+    # 3. Запускаем цикл обучения
+    for epoch in range(epochs):
+
+        # 4. Выполняем одну эпоху
+        state = run_one_epoch(
+            state, X_train, y_train,
+            X_val, y_val, lr, patience)
+
+        # 5. Проверяем необходимость ранней остановки
+        if state["stopped"]:
+            break
+
+    # 6. Возвращаем лучшие веса и историю ошибок
+    return state["best_weights"], state["train_losses"], state["val_losses"]
 
 # Step 18 - mean_absolute_error (not yet solved)
 # TODO: implement
