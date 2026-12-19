@@ -81,8 +81,20 @@ def compute_feature_stats(X):
     # 4. Возвращаем два массива
     return mean, std
 
-# Step 4 - standardize_features (not yet solved)
-# TODO: implement
+# Step 4 - standardize_features
+import numpy as np
+
+
+def standardize_features(X, mean, std):
+
+    # 1. Центрируем признаки
+    X_centered = X - mean
+
+    # 2. Масштабируем признаки
+    X_scaled = X_centered / std
+
+    # 3. Возвращаем результат
+    return X_scaled
 
 # Step 5 - add_bias_column (not yet solved)
 # TODO: implement
