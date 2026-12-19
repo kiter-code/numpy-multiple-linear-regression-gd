@@ -114,8 +114,19 @@ def add_bias_column(X):
     # 4. Возвращаем результат
     return X_new
 
-# Step 6 - prepare_design_matrix (not yet solved)
-# TODO: implement
+# Step 6 - prepare_design_matrix
+def prepare_design_matrix(X, mean, std):
+
+    # 1. Вызываем ранее написанную функцию
+    # для стандартизации признаков
+    X_scaled = standardize_features(X, mean, std)
+
+    # 2. Вызываем ранее написанную функцию
+    # для добавления столбца единиц
+    X_design = add_bias_column(X_scaled)
+
+    # 3. Возвращаем готовую матрицу
+    return X_design
 
 # Step 7 - predict_linear (not yet solved)
 # TODO: implement
