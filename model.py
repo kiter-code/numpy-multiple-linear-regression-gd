@@ -183,8 +183,26 @@ def mse_gradient(X, y_true, y_pred):
     # 6. Возвращаем вектор градиентов
     return gradient
 
-# Step 10 - normal_equation (not yet solved)
-# TODO: implement
+# Step 10 - normal_equation
+import numpy as np
+
+
+def normal_equation(X, y):
+
+    # 1. Транспонируем матрицу признаков
+    X_transposed = X.T
+
+    # 2. Вычисляем матрицу A (X^T X)
+    A = X_transposed @ X
+
+    # 3. Вычисляем вектор b (X^T y)
+    b = X_transposed @ y
+
+    # 4. Решаем систему уравнений Aw = b
+    weights = np.linalg.solve(A, b)
+
+    # 5. Возвращаем оптимальные веса
+    return weights
 
 # Step 11 - initialize_weights (not yet solved)
 # TODO: implement
