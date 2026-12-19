@@ -294,8 +294,29 @@ def update_early_stop_state(
     # 3. Возвращаем обновлённое состояние
     return best_val_loss, wait, best_weights, stop
 
-# Step 15 - init_training_state (not yet solved)
-# TODO: implement
+# Step 15 - init_training_state
+import numpy as np
+
+
+def init_training_state(n_features, seed=None):
+
+    # 1. Инициализируем веса с помощью
+    # ранее написанной функции
+    weights = initialize_weights(n_features, seed=seed)
+
+    # 2. Создаём словарь состояния обучения
+    state = {
+        "weights": weights,
+        "best_weights": weights.copy(),
+        "best_val_loss": np.inf,
+        "wait": 0,
+        "train_losses": [],
+        "val_losses": [],
+        "stopped": False
+    }
+
+    # 3. Возвращаем словарь
+    return state
 
 # Step 16 - run_one_epoch (not yet solved)
 # TODO: implement
