@@ -435,8 +435,36 @@ def root_mean_squared_error(y_true, y_pred):
     # 5. Возвращаем результат
     return float(rmse)
 
-# Step 20 - r_squared (not yet solved)
-# TODO: implement
+# Step 20 - r_squared
+import numpy as np
+
+
+def r_squared(y_true, y_pred):
+
+    # 1. Вычисляем среднее истинных значений
+    y_mean = np.mean(y_true)
+
+    # 2. Вычисляем ошибки предсказаний
+    residuals = y_true - y_pred
+
+    # 3. Вычисляем сумму квадратов остатков
+    ss_res = np.sum(residuals ** 2)
+
+    # 4. Вычисляем отклонения истинных значений
+    # от их среднего
+    deviations = y_true - y_mean
+
+    # 5. Вычисляем общую сумму квадратов
+    ss_tot = np.sum(deviations ** 2)
+
+    if ss_tot == 0:
+        return float("nan")
+
+    # 6. Вычисляем коэффициент детерминации
+    r2 = 1 - ss_res / ss_tot
+
+    # 7. Возвращаем результат
+    return float(r2)
 
 # Step 21 - evaluate_regression (not yet solved)
 # TODO: implement
