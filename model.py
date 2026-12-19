@@ -243,8 +243,23 @@ def gd_step(X, y, weights, lr):
     # 4. Возвращаем обновлённые веса
     return new_weights
 
-# Step 13 - epoch_train_val_losses (not yet solved)
-# TODO: implement
+# Step 13 - epoch_train_val_losses
+def epoch_train_val_losses(X_train, y_train, X_val, y_val, weights):
+
+    # 1. Получаем предсказания на обучающей выборке
+    y_train_pred = predict_linear(X_train, weights)
+
+    # 2. Вычисляем ошибку на обучающей выборке
+    train_loss = mse_loss(y_train, y_train_pred)
+
+    # 3. Получаем предсказания на валидационной выборке
+    y_val_pred = predict_linear(X_val, weights)
+
+    # 4. Вычисляем ошибку на валидационной выборке
+    val_loss = mse_loss(y_val, y_val_pred)
+
+    # 5. Возвращаем обе ошибки
+    return train_loss, val_loss
 
 # Step 14 - update_early_stop_state (not yet solved)
 # TODO: implement
