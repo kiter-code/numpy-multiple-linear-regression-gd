@@ -615,8 +615,17 @@ def predict_lr_model(model, X):
     # 4. Возвращаем предсказания
     return y_pred
 
-# Step 27 - score_lr_model (not yet solved)
-# TODO: implement
+# Step 27 - score_lr_model
+def score_lr_model(model, X, y):
+
+    # 1. Получаем предсказания обученной модели
+    y_pred = predict_lr_model(model, X)
+
+    # 2. Вычисляем метрики качества
+    metrics = evaluate_regression(y, y_pred)
+
+    # 3. Возвращаем словарь с метриками
+    return metrics
 
 # Step 28 - compare_with_normal_equation (not yet solved)
 # TODO: implement
