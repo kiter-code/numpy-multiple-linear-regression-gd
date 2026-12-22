@@ -527,8 +527,30 @@ def weights_l2_distance(w_gd, w_closed):
     # 5. Возвращаем результат
     return float(distance)
 
-# Step 24 - create_lr_model (not yet solved)
-# TODO: implement
+# Step 24 - create_lr_model
+def create_lr_model(learning_rate=0.01, epochs=1000,
+                    patience=50, seed=0):
+
+    model = {
+        # 1. Гиперпараметры
+        "learning_rate": learning_rate,
+        "epochs": epochs,
+        "patience": patience,
+        "seed": seed,
+
+        # 2. Параметры необученной модели
+        "weights": None,
+        "normal_weights": None,
+        "mean": None,
+        "std": None,
+
+        # 3. История ошибок
+        "train_losses": [],
+        "val_losses": []
+    }
+
+    # 4. Возвращаем словарь
+    return model
 
 # Step 25 - fit_lr_model (not yet solved)
 # TODO: implement
