@@ -598,8 +598,22 @@ def fit_lr_model(model, X_train, y_train, X_val, y_val):
     # 7. Возвращаем обученную модель
     return model
 
-# Step 26 - predict_lr_model (not yet solved)
-# TODO: implement
+# Step 26 - predict_lr_model
+def predict_lr_model(model, X):
+
+    # 1. Извлекаем параметры обученной модели
+    mean = model["mean"]
+    std = model["std"]
+    weights = model["weights"]
+
+    # 2. Подготавливаем матрицу признаков
+    X_design = prepare_design_matrix(X, mean, std)
+
+    # 3. Получаем предсказания
+    y_pred = predict_linear(X_design, weights)
+
+    # 4. Возвращаем предсказания
+    return y_pred
 
 # Step 27 - score_lr_model (not yet solved)
 # TODO: implement
