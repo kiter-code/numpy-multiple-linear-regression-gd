@@ -192,14 +192,18 @@ def normal_equation(X, y):
     # 1. Транспонируем матрицу признаков
     X_transposed = X.T
 
-    # 2. Вычисляем матрицу A (X^T X)
+    # 2. Вычисляем матрицу A
     A = X_transposed @ X
 
-    # 3. Вычисляем вектор b (X^T y)
+    # 3. Вычисляем вектор b
     b = X_transposed @ y
 
-    # 4. Решаем систему уравнений Aw = b
-    weights = np.linalg.solve(A, b)
+    # 4. Решаем систему уравнений
+    try:
+        weights = np.linalg.solve(A, b)
+
+    except np.linalg.LinAlgError:
+        weights = np.linalg.pinv(X) @ y
 
     # 5. Возвращаем оптимальные веса
     return weights
@@ -552,8 +556,47 @@ def create_lr_model(learning_rate=0.01, epochs=1000,
     # 4. Возвращаем словарь
     return model
 
-# Step 25 - fit_lr_model (not yet solved)
-# TODO: implement
+# Step 25 - fit_lr_model
+def fit_lr_model(model, X_train, y_train, X_val, y_val):
+
+    # 1. Вычисляем статистики обучающей выборки
+    mean, std = compute_feature_stats(X_train)
+
+    # 2. Подготавливаем матрицы признаков
+    X_train_design = prepare_design_matrix(X_train, mean, std)
+    X_val_design = prepare_design_matrix(X_val, mean, std)
+
+    # 3. Получаем гиперпараметры из словаря
+    lr = model['learning_rate']
+    epochs = model['epochs']
+    patience = model['patience']
+    seed = model['seed']
+
+    # 4. Обучаем модель градиентным спуском
+    weights, train_losses, val_losses = train_batch_gd(
+    X_train_design,
+    y_train,
+    X_val_design,
+    y_val,
+    lr,
+    epochs,
+    patience,
+    seed=seed
+    )
+
+    # 5. Вычисляем веса нормальным уравнением
+    normal_weights = normal_equation(X_train_design, y_train)
+
+    # 6. Обновляем словарь модели
+    model["mean"] = mean
+    model["std"] = std
+    model["weights"] = weights
+    model["normal_weights"] = normal_weights
+    model["train_losses"] = train_losses
+    model["val_losses"] = val_losses
+
+    # 7. Возвращаем обученную модель
+    return model
 
 # Step 26 - predict_lr_model (not yet solved)
 # TODO: implement
