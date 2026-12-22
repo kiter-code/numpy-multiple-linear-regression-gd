@@ -627,6 +627,18 @@ def score_lr_model(model, X, y):
     # 3. Возвращаем словарь с метриками
     return metrics
 
-# Step 28 - compare_with_normal_equation (not yet solved)
-# TODO: implement
+# Step 28 - compare_with_normal_equation
+def compare_with_normal_equation(model):
+
+    # 1. Извлекаем веса градиентного спуска
+    weights = model['weights']
+
+    # 2. Извлекаем веса нормального уравнения
+    normal_weights = model['normal_weights']
+
+    # 3. Вычисляем L2-расстояние
+    distance = weights_l2_distance(weights, normal_weights)
+
+    # 4. Возвращаем результат в формате float
+    return float(distance)
 
